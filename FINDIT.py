@@ -1681,6 +1681,53 @@ def render_background():
                 height: 6rem !important;
             }}
         }}
+        @media (max-width: 1024px) {{
+            .stApp button,
+            .stApp input,
+            .stApp textarea,
+            .stApp select,
+            .stApp [data-baseweb="input"] > div,
+            .stApp [data-baseweb="select"] > div,
+            .stApp [data-testid="stForm"],
+            .stApp [data-testid="stExpander"],
+            .stApp [data-testid="stExpanderDetails"],
+            .stApp [data-testid="stFileUploaderDropzone"],
+            .stApp [data-testid="stDataFrame"],
+            .stApp [data-testid="stTable"],
+            .stApp [data-testid="stAlert"],
+            .stApp [role="tab"],
+            [class*="st-key-item_report_card_"],
+            [class*="st-key-claim_request_item_"],
+            [class*="st-key-student_approval_card_"],
+            .st-key-student_accounts_expander,
+            [class*="st-key-admin_report_expander_"],
+            [class*="st-key-admin_claim_expander_"],
+            [class*="st-key-claim_form_"],
+            .st-key-logout_button,
+            .st-key-admin_profile_logout,
+            .st-key-admin_profile_logout_button,
+            .st-key-floating_logout_button {{
+                background: #142B4A !important;
+                background-color: #142B4A !important;
+                border-color: rgba(255, 255, 255, .3) !important;
+                color: #FFFFFF !important;
+            }}
+            [class*="st-key-item_report_card_"] *,
+            [class*="st-key-claim_request_item_"] *,
+            [class*="st-key-student_approval_card_"] *,
+            .st-key-student_accounts_expander *,
+            [class*="st-key-admin_report_expander_"] *,
+            [class*="st-key-admin_claim_expander_"] *,
+            [class*="st-key-claim_form_"] * {{
+                background-color: #142B4A !important;
+            }}
+            .stApp button[aria-label="Show password"],
+            .stApp button[aria-label="Hide password"] {{
+                background: #142B4A !important;
+                background-color: #142B4A !important;
+                color: #FFFFFF !important;
+            }}
+        }}
         </style>
         """,
         unsafe_allow_html=True,
