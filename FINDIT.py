@@ -1681,7 +1681,15 @@ def render_background():
                 height: 6rem !important;
             }}
         }}
-        @media (max-width: 1024px) {{
+        @media (max-width: 1024px), (pointer: coarse) {{
+            :root {{
+                --background-color: #142B4A;
+                --secondary-background-color: #142B4A;
+            }}
+            .stApp {{
+                --background-color: #142B4A;
+                --secondary-background-color: #142B4A;
+            }}
             .stApp button,
             .stApp input,
             .stApp textarea,
@@ -1711,6 +1719,15 @@ def render_background():
                 background-color: #142B4A !important;
                 border-color: rgba(255, 255, 255, .3) !important;
                 color: #FFFFFF !important;
+            }}
+            .stApp [data-testid="stForm"] *,
+            .stApp [data-testid="stExpander"] *,
+            .stApp [data-testid="stExpanderDetails"] *,
+            .stApp [data-testid="stFileUploaderDropzone"] *,
+            .stApp [data-testid="stDataFrame"] *,
+            .stApp [data-testid="stTable"] *,
+            .stApp [data-testid="stAlert"] * {{
+                background-color: #142B4A !important;
             }}
             [class*="st-key-item_report_card_"] *,
             [class*="st-key-claim_request_item_"] *,
