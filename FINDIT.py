@@ -1535,7 +1535,8 @@ def render_background():
             .main .block-container [data-testid="stExpander"],
             .main .block-container [data-testid="stExpanderDetails"],
             .main .block-container [data-testid="stFileUploaderDropzone"] {{
-                background: rgba(20, 43, 74, .72) !important;
+                background: #142B4A !important;
+                background-color: #142B4A !important;
                 border-color: rgba(255, 255, 255, .24) !important;
                 border-radius: .6rem;
             }}
@@ -1546,7 +1547,8 @@ def render_background():
             [class*="st-key-admin_report_expander_"],
             [class*="st-key-admin_claim_expander_"],
             [class*="st-key-claim_form_"] {{
-                background: rgba(20, 43, 74, .72) !important;
+                background: #142B4A !important;
+                background-color: #142B4A !important;
                 border: 1px solid rgba(255, 255, 255, .24) !important;
                 border-radius: .6rem !important;
             }}
@@ -1554,7 +1556,8 @@ def render_background():
             [class*="st-key-claim_request_item_"] .stVerticalBlock,
             [class*="st-key-student_approval_card_"] .stVerticalBlock,
             [class*="st-key-claim_form_"] [data-testid="stForm"] {{
-                background: rgba(20, 43, 74, .72) !important;
+                background: #142B4A !important;
+                background-color: #142B4A !important;
                 border-color: rgba(255, 255, 255, .24) !important;
                 border-radius: .6rem !important;
             }}
@@ -1567,7 +1570,8 @@ def render_background():
             .st-key-student_accounts_expander .stExpander [role="button"],
             [class*="st-key-admin_report_expander_"] .stExpander [role="button"],
             [class*="st-key-admin_claim_expander_"] .stExpander [role="button"] {{
-                background: rgba(20, 43, 74, .72) !important;
+                background: #142B4A !important;
+                background-color: #142B4A !important;
                 border-color: rgba(255, 255, 255, .24) !important;
                 border-radius: .6rem !important;
             }}
@@ -1576,7 +1580,8 @@ def render_background():
             [class*="st-key-admin_claim_expander_"] [data-testid="stExpander"],
             [class*="st-key-admin_report_expander_"] [data-testid="stExpanderDetails"],
             [class*="st-key-admin_claim_expander_"] [data-testid="stExpanderDetails"] {{
-                background: rgba(20, 43, 74, .72) !important;
+                background: #142B4A !important;
+                background-color: #142B4A !important;
                 border-color: rgba(255, 255, 255, .24) !important;
             }}
             button[aria-label="Show password"],
@@ -1617,7 +1622,7 @@ def render_background():
                 padding: .6rem;
                 border: 1px solid rgba(255, 255, 255, .24);
                 border-radius: .6rem;
-                background: rgba(20, 43, 74, .72);
+                background: #142B4A;
             }}
             [class*="st-key-admin_activity_row_"] [data-testid="stHorizontalBlock"] {{
                 gap: .35rem;
