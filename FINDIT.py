@@ -852,11 +852,8 @@ def delete_report(report_id):
         connection.execute("DELETE FROM reports WHERE id = ?", (report_id,))
 
 
-def update_student_account(email, current_password, new_password=None):
+def update_student_account(current_password, new_password=None):
     student = require_role("student")
-    email = email.strip().lower()
-    if email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
-        raise ValueError("Enter a valid email address.")
     if new_password and len(new_password) < 10:
         raise ValueError("New password must be at least 10 characters long.")
     try:
@@ -867,11 +864,10 @@ def update_student_account(email, current_password, new_password=None):
         try:
             connection.execute(
                 """
-                UPDATE users SET email = ?, password_hash = ?
+                UPDATE users SET password_hash = ?
                 WHERE id = ? AND role = 'student'
                 """,
                 (
-                    email or None,
                     PASSWORD_HASHER.hash(new_password) if new_password else student["password_hash"],
                     student["id"],
                 ),
@@ -1760,13 +1756,34 @@ def render_auth_page():
             max-width: 46rem;
             margin: 4vh auto 0;
             padding: clamp(1.25rem, 4vw, 2.5rem);
-            background: rgba(20, 43, 74, 0.94);
+            background: rgba(7, 24, 48, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 16px;
         }
         .st-key-auth_page h1, .st-key-auth_page h2,
         .st-key-auth_page p, .st-key-auth_page label {
             color: #FFFFFF !important;
+        }
+        .st-key-student_login_box,
+        .st-key-create_student_box,
+        .st-key-administrator_login_box {
+            margin-top: 0.75rem;
+            padding: clamp(1rem, 3vw, 1.5rem);
+            background: #091B33;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(4, 18, 38, 0.24);
+        }
+        .st-key-student_login_box [data-testid="stForm"],
+        .st-key-create_student_box [data-testid="stForm"],
+        .st-key-administrator_login_box [data-testid="stForm"] {
+            background: #091B33;
+            border: 0;
+            padding: 0;
+        }
+        .st-key-auth_page [role="tab"] {
+            background: #091B33;
+            color: #FFFFFF;
         }
         @media (max-width: 640px) {
             .st-key-auth_page { margin: 1rem auto 0; }
@@ -1779,79 +1796,82 @@ def render_auth_page():
         st.title("Welcome to FINDIT")
         st.write("Sign in or create an account to report, find, and claim campus belongings.")
         student_login_tab, signup_tab, admin_login_tab = st.tabs(
-            ["Student Login", "Student Sign Up", "Administrator Login"]
+            ["Student Login", "Create Student Account", "Administrator Login"]
         )
 
         with student_login_tab:
-            with st.form("student_login_form"):
-                student_id = st.text_input("Student ID Number", key="student_login_id")
-                password = st.text_input("Password", type="password", key="student_login_password")
-                submitted = st.form_submit_button("STUDENT LOGIN")
-            if submitted:
-                status, user = authenticate_user(student_id, password, "student")
-                if status == "authenticated":
-                    create_session(user["id"])
-                    st.session_state.pop("main_navigation", None)
-                    st.rerun()
-                if status == "Pending Approval":
-                    st.info("Your registration is awaiting administrator approval.")
-                elif status == "Rejected":
-                    st.error("This registration was not approved. Contact an administrator for help.")
-                else:
-                    st.error("Student ID Number or password is incorrect.")
+            with st.container(key="student_login_box"):
+                with st.form("student_login_form"):
+                    student_id = st.text_input("Student ID Number", key="student_login_id")
+                    password = st.text_input("Password", type="password", key="student_login_password")
+                    submitted = st.form_submit_button("STUDENT LOGIN")
+                if submitted:
+                    status, user = authenticate_user(student_id, password, "student")
+                    if status == "authenticated":
+                        create_session(user["id"])
+                        st.session_state.pop("main_navigation", None)
+                        st.rerun()
+                    if status == "Pending Approval":
+                        st.info("Your registration is awaiting administrator approval.")
+                    elif status == "Rejected":
+                        st.error("This registration was not approved. Contact an administrator for help.")
+                    else:
+                        st.error("Student ID Number or password is incorrect.")
 
         with signup_tab:
-            with st.form("student_signup_form"):
-                full_name = st.text_input("Full Name")
-                student_id = st.text_input("Student ID Number")
-                department = st.text_input("Department / Course")
-                year_section = st.text_input("Year and Section")
-                email = st.text_input("Email Address (Optional)")
-                password = st.text_input("Password", type="password", key="student_signup_password")
-                confirm_password = st.text_input(
-                    "Confirm Password", type="password", key="student_signup_confirm"
-                )
-                submitted = st.form_submit_button("CREATE STUDENT ACCOUNT")
-            if submitted:
-                if password != confirm_password:
-                    st.error("Password and confirmation password do not match.")
-                else:
-                    try:
-                        register_student(
-                            full_name,
-                            student_id,
-                            department,
-                            year_section,
-                            email,
-                            password,
-                        )
-                    except ValueError as error:
-                        st.error(str(error))
+            with st.container(key="create_student_box"):
+                with st.form("student_signup_form"):
+                    full_name = st.text_input("Full Name")
+                    student_id = st.text_input("Student ID Number")
+                    department = st.text_input("Department / Course")
+                    year_section = st.text_input("Year and Section")
+                    email = st.text_input("Email Address (Optional)")
+                    password = st.text_input("Password", type="password", key="student_signup_password")
+                    confirm_password = st.text_input(
+                        "Confirm Password", type="password", key="student_signup_confirm"
+                    )
+                    submitted = st.form_submit_button("CREATE STUDENT ACCOUNT")
+                if submitted:
+                    if password != confirm_password:
+                        st.error("Password and confirmation password do not match.")
                     else:
-                        st.success(
-                            "Registration submitted. Your account is Pending Approval "
-                            "and you can log in after an administrator approves it."
-                        )
+                        try:
+                            register_student(
+                                full_name,
+                                student_id,
+                                department,
+                                year_section,
+                                email,
+                                password,
+                            )
+                        except ValueError as error:
+                            st.error(str(error))
+                        else:
+                            st.success(
+                                "Registration submitted. Your account is Pending Approval "
+                                "and you can log in after an administrator approves it."
+                            )
 
         with admin_login_tab:
-            st.write("Use your authorized administrator username or email.")
-            if not (config_value("bootstrap_admin_username") and config_value("bootstrap_admin_password")):
-                st.info(
-                    "The initial administrator must first be provisioned through private "
-                    "Streamlit secrets or environment variables."
-                )
-            with st.form("admin_login_form"):
-                identifier = st.text_input("Administrator Username or Email")
-                password = st.text_input("Password", type="password", key="admin_login_password")
-                submitted = st.form_submit_button("ADMINISTRATOR LOGIN")
-            if submitted:
-                status, user = authenticate_user(identifier, password, "admin")
-                if status == "authenticated":
-                    create_session(user["id"])
-                    st.session_state["clear_admin_login_password"] = True
-                    st.session_state.pop("main_navigation", None)
-                    st.rerun()
-                st.error("Administrator username/email or password is incorrect.")
+            with st.container(key="administrator_login_box"):
+                st.write("Use your authorized administrator username or email.")
+                if not (config_value("bootstrap_admin_username") and config_value("bootstrap_admin_password")):
+                    st.info(
+                        "The initial administrator must first be provisioned through private "
+                        "Streamlit secrets or environment variables."
+                    )
+                with st.form("admin_login_form"):
+                    identifier = st.text_input("Administrator Username or Email")
+                    password = st.text_input("Password", type="password", key="admin_login_password")
+                    submitted = st.form_submit_button("ADMINISTRATOR LOGIN")
+                if submitted:
+                    status, user = authenticate_user(identifier, password, "admin")
+                    if status == "authenticated":
+                        create_session(user["id"])
+                        st.session_state["clear_admin_login_password"] = True
+                        st.session_state.pop("main_navigation", None)
+                        st.rerun()
+                    st.error("Administrator username/email or password is incorrect.")
 
 
 def render_student_activity():
@@ -1879,19 +1899,17 @@ def render_student_activity():
 
 def render_student_account():
     student = require_role("student")
-    st.subheader("My Account")
     st.write(f"**Full Name:** {student['full_name']}")
     st.write(f"**Student ID Number:** {student['student_id']}")
     st.write(f"**Department / Course:** {student['department']}")
     st.write(f"**Year and Section:** {student['year_section']}")
     with st.form("update_student_account_form"):
-        email = st.text_input("Email Address", value=student["email"] or "")
         current_password = st.text_input("Current Password", type="password")
         new_password = st.text_input("New Password (leave blank to keep current)", type="password")
         submitted = st.form_submit_button("UPDATE ACCOUNT")
     if submitted:
         try:
-            update_student_account(email, current_password, new_password or None)
+            update_student_account(current_password, new_password or None)
         except ValueError as error:
             st.error(str(error))
         else:
@@ -2592,7 +2610,7 @@ def render_admin_profile():
 
 def main():
     st.set_page_config(
-        page_title="NEMSU Campus Lost & Found",
+        page_title="FINDIT",
         page_icon="🔎",
         layout="wide",
         initial_sidebar_state="collapsed",
