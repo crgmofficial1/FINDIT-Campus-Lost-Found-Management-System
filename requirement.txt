@@ -1,0 +1,2 @@
+streamlit>=1.37,<2
+argon2-cffi>=23.1,<26
