@@ -1794,12 +1794,13 @@ def render_student_account():
     st.write(f"**Department / Course:** {student['department']}")
     st.write(f"**Year and Section:** {student['year_section']}")
     with st.form("update_student_account_form"):
+        email = st.text_input("Email Address", value=student["email"] or "")
         current_password = st.text_input("Current Password", type="password")
         new_password = st.text_input("New Password (leave blank to keep current)", type="password")
         submitted = st.form_submit_button("UPDATE ACCOUNT")
     if submitted:
         try:
-            update_student_account(student["email"] or "", current_password, new_password or None)
+            update_student_account(email, current_password, new_password or None)
         except ValueError as error:
             st.error(str(error))
         else:
@@ -1820,13 +1821,7 @@ def render_report_form(report_type):
             "with your belongings. Don't worry, FINDIT is here to help!"
         )
     else:
-        st.write(
-            "Please provide accurate and complete details about the item you found so we "
-            "can help reunite it with its rightful owner. Select the appropriate category, "
-            "describe the item's appearance and unique features, and indicate where and "
-            "when you found it. Every detail matters and can help us identify its owner. "
-            "Don't worry, FINDIT is here to help!"
-        )
+        st.subheader(f"Report a {direction} Item")
 
     with st.form(f"{report_type.lower()}_report_form"):
         if is_lost_report:
@@ -2506,7 +2501,7 @@ def render_admin_profile():
 
 def main():
     st.set_page_config(
-        page_title="FINDIT",
+        page_title="NEMSU Campus Lost & Found",
         page_icon="🔎",
         layout="wide",
         initial_sidebar_state="collapsed",
