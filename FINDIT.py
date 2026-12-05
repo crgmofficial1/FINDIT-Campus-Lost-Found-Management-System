@@ -1531,7 +1531,6 @@ def render_background():
                 max-width: 100%;
                 overflow-x: auto;
             }}
-            .main .block-container [data-testid="stVerticalBlockBorderWrapper"],
             .main .block-container [data-testid="stForm"],
             .main .block-container [data-testid="stExpander"],
             .main .block-container [data-testid="stExpanderDetails"],
@@ -1551,6 +1550,27 @@ def render_background():
                 border: 1px solid rgba(255, 255, 255, .24) !important;
                 border-radius: .6rem !important;
             }}
+            [class*="st-key-item_report_card_"] .stVerticalBlock,
+            [class*="st-key-claim_request_item_"] .stVerticalBlock,
+            [class*="st-key-student_approval_card_"] .stVerticalBlock,
+            [class*="st-key-claim_form_"] [data-testid="stForm"] {{
+                background: rgba(20, 43, 74, .72) !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+                border-radius: .6rem !important;
+            }}
+            .st-key-student_accounts_expander .stExpander,
+            [class*="st-key-admin_report_expander_"] .stExpander,
+            [class*="st-key-admin_claim_expander_"] .stExpander,
+            .st-key-student_accounts_expander .stExpander > div,
+            [class*="st-key-admin_report_expander_"] .stExpander > div,
+            [class*="st-key-admin_claim_expander_"] .stExpander > div,
+            .st-key-student_accounts_expander .stExpander [role="button"],
+            [class*="st-key-admin_report_expander_"] .stExpander [role="button"],
+            [class*="st-key-admin_claim_expander_"] .stExpander [role="button"] {{
+                background: rgba(20, 43, 74, .72) !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+                border-radius: .6rem !important;
+            }}
             .st-key-student_accounts_expander [data-testid="stExpander"],
             [class*="st-key-admin_report_expander_"] [data-testid="stExpander"],
             [class*="st-key-admin_claim_expander_"] [data-testid="stExpander"],
@@ -1559,21 +1579,23 @@ def render_background():
                 background: rgba(20, 43, 74, .72) !important;
                 border-color: rgba(255, 255, 255, .24) !important;
             }}
+            button[aria-label="Show password"],
+            button[aria-label="Hide password"] {{
+                background: #142B4A !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+                color: #FFFFFF !important;
+            }}
+            button[aria-label="Show password"] svg,
+            button[aria-label="Hide password"] svg {{
+                fill: #FFFFFF !important;
+                color: #FFFFFF !important;
+            }}
             .st-key-logout_button button,
             .st-key-admin_profile_logout button,
             .st-key-admin_profile_logout_button button,
             .st-key-floating_logout_button button {{
                 background: #142B4A !important;
                 border-color: rgba(255, 255, 255, .24) !important;
-                color: #FFFFFF !important;
-            }}
-            [data-baseweb="input"]:has(input[type="password"]) button {{
-                background: #142B4A !important;
-                border-color: rgba(255, 255, 255, .24) !important;
-                color: #FFFFFF !important;
-            }}
-            [data-baseweb="input"]:has(input[type="password"]) button svg {{
-                fill: #FFFFFF !important;
                 color: #FFFFFF !important;
             }}
             .st-key-home_stats [data-testid="stHorizontalBlock"] {{
