@@ -1540,6 +1540,42 @@ def render_background():
                 border-color: rgba(255, 255, 255, .24) !important;
                 border-radius: .6rem;
             }}
+            [class*="st-key-item_report_card_"],
+            [class*="st-key-claim_request_item_"],
+            [class*="st-key-student_approval_card_"],
+            .st-key-student_accounts_expander,
+            [class*="st-key-admin_report_expander_"],
+            [class*="st-key-admin_claim_expander_"],
+            [class*="st-key-claim_form_"] {{
+                background: rgba(20, 43, 74, .72) !important;
+                border: 1px solid rgba(255, 255, 255, .24) !important;
+                border-radius: .6rem !important;
+            }}
+            .st-key-student_accounts_expander [data-testid="stExpander"],
+            [class*="st-key-admin_report_expander_"] [data-testid="stExpander"],
+            [class*="st-key-admin_claim_expander_"] [data-testid="stExpander"],
+            [class*="st-key-admin_report_expander_"] [data-testid="stExpanderDetails"],
+            [class*="st-key-admin_claim_expander_"] [data-testid="stExpanderDetails"] {{
+                background: rgba(20, 43, 74, .72) !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+            }}
+            .st-key-logout_button button,
+            .st-key-admin_profile_logout button,
+            .st-key-admin_profile_logout_button button,
+            .st-key-floating_logout_button button {{
+                background: #142B4A !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+                color: #FFFFFF !important;
+            }}
+            [data-baseweb="input"]:has(input[type="password"]) button {{
+                background: #142B4A !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+                color: #FFFFFF !important;
+            }}
+            [data-baseweb="input"]:has(input[type="password"]) button svg {{
+                fill: #FFFFFF !important;
+                color: #FFFFFF !important;
+            }}
             .st-key-home_stats [data-testid="stHorizontalBlock"] {{
                 flex-wrap: wrap;
             }}
@@ -1824,7 +1860,7 @@ def render_report_form(report_type):
 
 
 def render_report_card(report, show_contact=False, display_status=None, date_reported=False):
-    with st.container(border=True):
+    with st.container(border=True, key=f"item_report_card_{report['id']}"):
         left, right = st.columns([3, 1])
         with left:
             st.markdown(f"### {report['item_name']} · {report['report_type']}")
@@ -1895,7 +1931,10 @@ def render_browse_claim_page():
         return
 
     st.subheader("Claim This Item")
-    with st.container(border=True):
+    with st.container(
+        border=True,
+        key=f"claim_request_item_{selected_report_id}",
+    ):
         image_column, details_column = st.columns([1, 3])
         with image_column:
             if selected_report["image"]:
@@ -2114,7 +2153,10 @@ def render_admin_page():
     if not pending_students:
         st.info("There are no student registrations awaiting approval.")
     for student in pending_students:
-        with st.container(border=True):
+        with st.container(
+            border=True,
+            key=f"student_approval_card_{student['id']}",
+        ):
             st.markdown(f"**{student['full_name']}** · {student['student_id']}")
             st.write(f"**Department / Course:** {student['department']}")
             st.write(f"**Year and Section:** {student['year_section']}")
@@ -2138,7 +2180,7 @@ def render_admin_page():
                     st.success("Student registration rejected.")
                     st.rerun()
 
-    with st.expander("Student Accounts"):
+    with st.expander("Student Accounts", key="student_accounts_expander"):
         for student in get_student_accounts():
             columns = st.columns([3, 2, 1, 1])
             columns[0].write(f"**{student['full_name']}** · {student['student_id']}")
@@ -2206,7 +2248,10 @@ def render_admin_page():
     if not reports:
         st.info("There are no reported items yet.")
     for report in reports:
-        with st.expander(f"#{report['id']} · {report['item_name']} ({report['status']})"):
+        with st.expander(
+            f"#{report['id']} · {report['item_name']} ({report['status']})",
+            key=f"admin_report_expander_{report['id']}",
+        ):
             render_report_card(report, show_contact=True)
             action_columns = st.columns(2)
             if report["status"] != "Returned" and action_columns[0].button(
@@ -2225,7 +2270,10 @@ def render_admin_page():
     if not claims:
         st.info("There are no claim requests yet.")
     for claim in claims:
-        with st.expander(f"#{claim['id']} · {claim['item_name']} — {claim['status']}"):
+        with st.expander(
+            f"#{claim['id']} · {claim['item_name']} — {claim['status']}",
+            key=f"admin_claim_expander_{claim['id']}",
+        ):
             st.write(f"**Claimant:** {claim['full_name']}")
             if claim["student_id"]:
                 st.write(f"**Student ID:** {claim['student_id']}")
