@@ -1041,7 +1041,7 @@ def render_background():
             -webkit-font-feature-settings: "liga" !important;
         }}
         .main .block-container {{
-            background: rgba(241, 243, 245, 0.95);
+            background: rgba(85, 91, 98, 0.96);
             border-radius: 12px;
             padding: 2rem;
             margin-top: 1.5rem;
@@ -1530,6 +1530,15 @@ def render_background():
             .stApp [data-testid="stTable"] {{
                 max-width: 100%;
                 overflow-x: auto;
+            }}
+            .main .block-container [data-testid="stVerticalBlockBorderWrapper"],
+            .main .block-container [data-testid="stForm"],
+            .main .block-container [data-testid="stExpander"],
+            .main .block-container [data-testid="stExpanderDetails"],
+            .main .block-container [data-testid="stFileUploaderDropzone"] {{
+                background: rgba(20, 43, 74, .72) !important;
+                border-color: rgba(255, 255, 255, .24) !important;
+                border-radius: .6rem;
             }}
             .st-key-home_stats [data-testid="stHorizontalBlock"] {{
                 flex-wrap: wrap;
