@@ -944,10 +944,24 @@ def render_background():
             font-family: Arial, sans-serif !important;
             font-weight: 700 !important;
         }}
+        .stApp, .stApp * {{
+            color: #FFFFFF !important;
+        }}
         .stApp {{
             background:
                 linear-gradient(rgba(10, 25, 45, 0.78), rgba(10, 25, 45, 0.78)),
                 url("data:image/jpeg;base64,{image_data}") center / cover fixed;
+        }}
+        .stApp input,
+        .stApp textarea,
+        .stApp [data-baseweb="select"] > div,
+        .stApp [data-baseweb="input"] > div {{
+            background-color: #183456 !important;
+            border-color: rgba(255, 255, 255, .3) !important;
+        }}
+        .stApp input::placeholder,
+        .stApp textarea::placeholder {{
+            color: rgba(255, 255, 255, .72) !important;
         }}
         .st-key-logout_button {{
             position: sticky;
@@ -985,6 +999,28 @@ def render_background():
             display: none;
         }}
         [data-testid="stHeader"] {{ background: rgba(0, 0, 0, 0); }}
+        [data-testid="stExpandSidebarButton"] {{
+            display: inline-flex !important;
+            align-items: center;
+            gap: .35rem;
+            padding: .3rem .55rem !important;
+            border: 1px solid rgba(255, 255, 255, .35) !important;
+            border-radius: .4rem !important;
+            background: #102b4e !important;
+            color: #FFFFFF !important;
+        }}
+        [data-testid="stExpandSidebarButton"]::after {{
+            content: "MENU";
+            color: #FFFFFF !important;
+            font-family: Arial, sans-serif !important;
+            font-size: .75rem;
+            font-weight: 700 !important;
+            letter-spacing: .04em;
+        }}
+        [data-testid="stExpandSidebarButton"] svg {{
+            color: #FFFFFF !important;
+            fill: #FFFFFF !important;
+        }}
         [data-testid="stSidebar"] {{
             background: rgba(20, 43, 74, 0.96);
         }}
@@ -1005,7 +1041,7 @@ def render_background():
             -webkit-font-feature-settings: "liga" !important;
         }}
         .main .block-container {{
-            background: rgba(241, 243, 245, 0.95);
+            background: rgba(20, 43, 74, 0.94);
             border-radius: 12px;
             padding: 2rem;
             margin-top: 1.5rem;
@@ -1434,7 +1470,103 @@ def render_background():
             background: rgba(42, 75, 111, .98) !important;
         }}
         @media (max-width: 640px) {{
-            .main .block-container {{ padding: 1rem; }}
+            .main .block-container {{
+                margin: .5rem .25rem;
+                padding: .85rem;
+                border-radius: .6rem;
+            }}
+            .st-key-home_content,
+            .st-key-responsive_page {{
+                width: 100%;
+                min-width: 0;
+                margin-left: auto;
+                margin-right: auto;
+                transform: none;
+            }}
+            .st-key-home_headings [data-testid="stMarkdownContainer"] h1 {{
+                font-size: 1.8rem !important;
+                line-height: 1.2 !important;
+            }}
+            .st-key-home_headings [data-testid="stMarkdownContainer"] h2 {{
+                font-size: 1.4rem !important;
+                line-height: 1.25 !important;
+            }}
+            .st-key-admin_dashboard_title [data-testid="stMarkdownContainer"] h1 {{
+                font-size: 1.8rem !important;
+                line-height: 1.2 !important;
+            }}
+            .st-key-responsive_page [data-testid="stMarkdownContainer"] h1 {{
+                font-size: 1.55rem !important;
+                line-height: 1.25 !important;
+            }}
+            .st-key-responsive_page [data-testid="stMarkdownContainer"] h2 {{
+                font-size: 1.25rem !important;
+                line-height: 1.3 !important;
+            }}
+            .stApp [data-testid="stHorizontalBlock"] {{
+                flex-wrap: wrap;
+                gap: .75rem;
+            }}
+            .stApp [data-testid="stHorizontalBlock"] > [data-testid="column"] {{
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 100% !important;
+            }}
+            .stApp input,
+            .stApp textarea,
+            .stApp select {{
+                font-size: 16px !important;
+            }}
+            .stApp button,
+            .stApp [data-testid="stFileUploaderDropzone"] {{
+                max-width: 100%;
+            }}
+            .stApp div.stButton > button,
+            .stApp div.stFormSubmitButton > button {{
+                min-height: 2.75rem;
+                white-space: normal;
+            }}
+            .stApp [data-testid="stDataFrame"],
+            .stApp [data-testid="stTable"] {{
+                max-width: 100%;
+                overflow-x: auto;
+            }}
+            .st-key-home_stats [data-testid="stHorizontalBlock"] {{
+                flex-wrap: wrap;
+            }}
+            .st-key-home_stats [data-testid="column"] {{
+                flex: 1 1 100% !important;
+                min-width: 100% !important;
+            }}
+            .st-key-floating_logout_button {{
+                bottom: .5rem;
+                left: .5rem;
+            }}
+            body:has(.st-key-admin_profile_panel)
+            [data-testid="stSidebar"][aria-expanded="true"] {{
+                width: min(85vw, 300px) !important;
+                min-width: min(85vw, 300px) !important;
+                max-width: min(85vw, 300px) !important;
+            }}
+            body:has(.st-key-admin_profile_panel)
+            [data-testid="stSidebar"][aria-expanded="true"] > div {{
+                width: min(85vw, 300px) !important;
+                min-width: min(85vw, 300px) !important;
+                max-width: min(85vw, 300px) !important;
+            }}
+            body:has(.st-key-admin_profile_panel) [data-testid="stMain"] {{
+                height: 100dvh;
+                max-height: 100dvh;
+            }}
+            body:has(.st-key-admin_profile_panel) .st-key-admin_profile_panel {{
+                min-height: 0;
+                padding: .75rem;
+            }}
+            body:has(.st-key-admin_profile_panel) .st-key-admin_profile_avatar img,
+            body:has(.st-key-admin_profile_panel) .st-key-admin_profile_default_avatar {{
+                width: 6rem !important;
+                height: 6rem !important;
+            }}
         }}
         </style>
         """,
