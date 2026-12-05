@@ -1041,7 +1041,7 @@ def render_background():
             -webkit-font-feature-settings: "liga" !important;
         }}
         .main .block-container {{
-            background: rgba(20, 43, 74, 0.94);
+            background: rgba(241, 243, 245, 0.95);
             border-radius: 12px;
             padding: 2rem;
             margin-top: 1.5rem;
@@ -1542,6 +1542,47 @@ def render_background():
                 bottom: .5rem;
                 left: .5rem;
             }}
+            .st-key-admin_activity_headers {{
+                display: none;
+            }}
+            [class*="st-key-admin_activity_row_"] {{
+                margin-bottom: .75rem;
+                padding: .6rem;
+                border: 1px solid rgba(255, 255, 255, .24);
+                border-radius: .6rem;
+                background: rgba(20, 43, 74, .72);
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="stHorizontalBlock"] {{
+                gap: .35rem;
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"] {{
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 100% !important;
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"]::before {{
+                display: block;
+                margin-bottom: .1rem;
+                color: rgba(255, 255, 255, .72);
+                font-size: .68rem;
+                font-weight: 700;
+                letter-spacing: .04em;
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"]:nth-child(1)::before {{
+                content: "ADMINISTRATOR";
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"]:nth-child(2)::before {{
+                content: "USERNAME";
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"]:nth-child(3)::before {{
+                content: "STATUS";
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"]:nth-child(4)::before {{
+                content: "LAST ACTIVE";
+            }}
+            [class*="st-key-admin_activity_row_"] [data-testid="column"]:nth-child(5)::before {{
+                content: "ACTION";
+            }}
             body:has(.st-key-admin_profile_panel)
             [data-testid="stSidebar"][aria-expanded="true"] {{
                 width: min(85vw, 300px) !important;
@@ -1955,38 +1996,42 @@ def render_admin_activity():
         unsafe_allow_html=True,
     )
     activity = get_admin_activity()
-    headers = st.columns([2.4, 1.5, 1.1, 1.7, .9])
-    for column, label in zip(
-        headers, ("Administrator", "Username", "Status", "Last Active", "Action")
-    ):
-        column.markdown(f"**{label}**")
+    with st.container(key="admin_activity_headers"):
+        headers = st.columns([2.4, 1.5, 1.1, 1.7, .9])
+        for column, label in zip(
+            headers, ("Administrator", "Username", "Status", "Last Active", "Action")
+        ):
+            column.markdown(f"**{label}**")
 
     for administrator in activity:
-        columns = st.columns([2.4, 1.5, 1.1, 1.7, .9])
-        display_name = administrator["display_name"]
-        title = administrator["admin_title"] or "ADMIN"
-        columns[0].write(f"{title} — {display_name or 'Name not set'}")
-        columns[1].write(administrator["username"])
-        if administrator["is_online"]:
-            columns[2].markdown(
-                '<span style="color:#36B37E;font-weight:700">● ONLINE</span>',
-                unsafe_allow_html=True,
+        with st.container(key=f"admin_activity_row_{administrator['id']}"):
+            columns = st.columns([2.4, 1.5, 1.1, 1.7, .9])
+            display_name = administrator["display_name"]
+            title = administrator["admin_title"] or "ADMIN"
+            columns[0].write(f"{title} — {display_name or 'Name not set'}")
+            columns[1].write(administrator["username"])
+            if administrator["is_online"]:
+                columns[2].markdown(
+                    '<span style="color:#36B37E;font-weight:700">● ONLINE</span>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                columns[2].markdown(
+                    '<span style="color:#9AA0A6;font-weight:700">● OFFLINE</span>',
+                    unsafe_allow_html=True,
+                )
+            last_seen = administrator["last_seen"]
+            columns[3].write(
+                datetime.fromtimestamp(last_seen).astimezone().strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                )
+                if last_seen
+                else "—"
             )
-        else:
-            columns[2].markdown(
-                '<span style="color:#9AA0A6;font-weight:700">● OFFLINE</span>',
-                unsafe_allow_html=True,
-            )
-        last_seen = administrator["last_seen"]
-        columns[3].write(
-            datetime.fromtimestamp(last_seen).astimezone().strftime("%Y-%m-%d %H:%M:%S")
-            if last_seen
-            else "—"
-        )
-        if columns[4].button("✎ Edit", key=f"edit_admin_name_{administrator['id']}"):
-            st.session_state["editing_admin_display_name_id"] = administrator["id"]
-            st.session_state.pop("admin_display_name_error", None)
-            st.rerun(scope="fragment")
+            if columns[4].button("✎ Edit", key=f"edit_admin_name_{administrator['id']}"):
+                st.session_state["editing_admin_display_name_id"] = administrator["id"]
+                st.session_state.pop("admin_display_name_error", None)
+                st.rerun(scope="fragment")
 
         if st.session_state.get("editing_admin_display_name_id") == administrator["id"]:
             with st.form(f"edit_admin_display_name_form_{administrator['id']}"):
