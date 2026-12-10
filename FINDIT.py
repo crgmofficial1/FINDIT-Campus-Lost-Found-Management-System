@@ -1929,6 +1929,14 @@ def render_report_form(report_type):
             "last remember having it. Every detail matters and can help us reunite you "
             "with your belongings. Don't worry, FINDIT is here to help!"
         )
+    else:
+        st.write(
+            "Please provide accurate and complete details about the found item so we can "
+            "help return it to its rightful owner. Select the appropriate category, "
+            "describe the item's appearance and unique features, and indicate where and "
+            "when you found it. Every detail matters and can help us reunite the item "
+            "with its owner. Don't worry, FINDIT is here to help!"
+        )
 
     with st.form(f"{report_type.lower()}_report_form"):
         if is_lost_report:
