@@ -1929,8 +1929,6 @@ def render_report_form(report_type):
             "last remember having it. Every detail matters and can help us reunite you "
             "with your belongings. Don't worry, FINDIT is here to help!"
         )
-    else:
-        st.subheader(f"Report a {direction} Item")
 
     with st.form(f"{report_type.lower()}_report_form"):
         if is_lost_report:
